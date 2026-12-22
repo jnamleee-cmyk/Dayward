@@ -7,7 +7,16 @@ Tables for each phase. Each is finalized in that phase's plan and added through 
 - UUID primary keys and foreign keys.
 - Money is integer cents.
 - Calendar dates are local `YYYY-MM-DD`; `created_at` and `updated_at` are ISO timestamps.
+- Each measurement is stored in one fixed unit, named in the column (`dose_grams`, `brew_seconds`). Conversion happens only for display.
 - `?` marks an optional field.
+
+## Phase 0: Foundation
+
+| Table | Fields |
+| --- | --- |
+| `test_records` | title, amount_cents, date, note? |
+
+Temporary, used only by the diagnostics screen. The second migration adds `note` and the third rebuilds the table, to prove that upgrades keep data.
 
 ## Phase 1: Money
 

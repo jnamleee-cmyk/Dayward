@@ -30,7 +30,13 @@ src/
   shared/         components, hooks, utils
 ```
 
-Folders are created when first needed.
+Folders are created when first needed. A lint rule stops screens and components from importing the database directly.
+
+## Database startup
+
+- Migrations run before any screen is shown. Pending ones apply in a single transaction, so a failure leaves the data as it was.
+- Foreign keys are off while migrating and on afterwards. SQLite rebuilds a table to alter it, and dropping the old copy would otherwise cascade to related rows.
+- Repositories receive the database as an argument, so tests run them against in-memory SQLite with the same migrations.
 
 ## Stack
 
@@ -65,6 +71,7 @@ Folders are created when first needed.
 
 - Default is 2 days before, at 9:00 AM.
 - iOS keeps at most 64 pending notifications per app. Schedule the soonest 50, and refresh when the app opens and after edits.
+- Each reminder's ID comes from its record, so scheduling again replaces it.
 - Permission is requested when the first reminder is created.
 - Remote push is disabled, which keeps the app installable with a free Apple Account.
 

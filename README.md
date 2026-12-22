@@ -2,7 +2,7 @@
 
 A private iPhone app for the daily tracking that currently lives in Notes.
 
-> **Status: in design.** No app code yet.
+> **Status: Phase 0, foundation.** The app shell, database, and reminders are in place. Modules are placeholders until their phase.
 
 | Module | Features |
 | --- | --- |
@@ -23,4 +23,18 @@ No account, no server, and no bank linking. Data stays on the phone and can be e
 - [System design](docs/SYSTEM_DESIGN.md): how it is built
 - [Data model](docs/DATA_MODEL.md): database tables
 
-Built with React Native, Expo, TypeScript, and SQLite. Setup instructions will be added in Phase 0.
+Built with React Native, Expo, TypeScript, and SQLite.
+
+## Development
+
+Requires Node 22.13 or later, or Node 24. Building for an iPhone also requires Xcode 26.4 or later.
+
+```sh
+npm install
+npm run check        # type check, lint, and tests
+npm run ios:release  # build and install on a connected iPhone
+```
+
+After changing a table in `src/database/schema`, run `npm run db:generate -- --name <change>` and commit the new migration. Never edit a migration that has been installed on a phone.
+
+In `app.json`, change `ios.bundleIdentifier` to one of your own before the first install. Changing it later installs a separate app with no data.
