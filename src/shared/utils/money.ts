@@ -20,3 +20,7 @@ export function formatCents(cents: number): string {
   const text = centsToInput(Math.abs(cents)).replace(/\B(?=(\d{3})+(?=\.))/g, ',');
   return cents < 0 ? `-$${text}` : `$${text}`;
 }
+
+export function sumCents(items: { amountCents: number }[]): number {
+  return items.reduce((sum, item) => sum + item.amountCents, 0);
+}

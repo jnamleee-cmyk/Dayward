@@ -4,6 +4,7 @@ import { useTheme } from '@/shared/hooks/useTheme';
 import { minTouchSize, radius, spacing } from '@/shared/theme';
 
 import { AppText } from './AppText';
+import { ErrorText } from './ErrorText';
 
 type Props = TextInputProps & { label: string; error?: string };
 
@@ -27,11 +28,7 @@ export function FormField({ label, error, style, ...input }: Props) {
           style,
         ]}
       />
-      {error ? (
-        <AppText variant="caption" color="danger" accessibilityRole="alert">
-          {error}
-        </AppText>
-      ) : null}
+      <ErrorText>{error}</ErrorText>
     </View>
   );
 }

@@ -34,10 +34,12 @@ type RowProps = {
   title: string;
   subtitle?: string;
   value?: string;
+  /** Shows a checkbox instead of an arrow. */
+  checked?: boolean;
   onPress?: () => void;
 };
 
-export function ListRow({ title, subtitle, value, onPress }: RowProps) {
+export function ListRow({ title, subtitle, value, checked, onPress }: RowProps) {
   const { colors } = useTheme();
   const content = (
     <>
@@ -50,7 +52,13 @@ export function ListRow({ title, subtitle, value, onPress }: RowProps) {
         ) : null}
       </View>
       {value ? <AppText color="textSecondary">{value}</AppText> : null}
-      {onPress ? (
+      {checked !== undefined ? (
+        <SymbolView
+          name={checked ? 'checkmark.circle.fill' : 'circle'}
+          size={22}
+          tintColor={checked ? colors.accent : colors.textSecondary}
+        />
+      ) : onPress ? (
         <SymbolView name="chevron.right" size={14} tintColor={colors.textSecondary} />
       ) : null}
     </>
@@ -58,7 +66,8 @@ export function ListRow({ title, subtitle, value, onPress }: RowProps) {
   if (!onPress) return <View style={styles.row}>{content}</View>;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={checked === undefined ? 'button' : 'checkbox'}
+      accessibilityState={checked === undefined ? undefined : { checked }}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >

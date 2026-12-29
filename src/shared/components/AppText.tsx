@@ -3,7 +3,7 @@ import { StyleSheet, Text, type TextProps } from 'react-native';
 import { useTheme } from '@/shared/hooks/useTheme';
 
 type Props = TextProps & {
-  variant?: 'title' | 'body' | 'label' | 'caption';
+  variant?: 'display' | 'title' | 'body' | 'label' | 'caption';
   color?: 'text' | 'textSecondary' | 'accent' | 'onAccent' | 'danger';
 };
 
@@ -13,6 +13,7 @@ export function AppText({ variant = 'body', color = 'text', style, ...props }: P
 }
 
 const styles = StyleSheet.create({
+  display: { fontSize: 34, fontWeight: '700' },
   title: { fontSize: 20, fontWeight: '600' },
   body: { fontSize: 17 },
   label: { fontSize: 15, fontWeight: '600' },

@@ -30,13 +30,26 @@ src/
   shared/         components, hooks, utils
 ```
 
-Folders are created when first needed. A lint rule stops screens and components from importing the database directly.
+A small feature is one folder. A larger one is split by topic, and each topic keeps its logic, repository, live query hook, forms, and screens together:
+
+```text
+features/money/
+  bills/        due dates, prices, reminders
+  cards/        cards and card payments
+  spending/     spending and money added
+  paychecks/    pay schedule, pay periods, history
+  checking/     balance, savings moves, left to spend
+```
+
+A form's validation lives in the form's file.
+
+Folders are created when first needed. A lint rule stops `.tsx` files from importing the database directly.
 
 ## Database startup
 
 - Migrations run before any screen is shown. Pending ones apply in a single transaction, so a failure leaves the data as it was.
 - Foreign keys are off while migrating and on afterwards. SQLite rebuilds a table to alter it, and dropping the old copy would otherwise cascade to related rows.
-- Repositories receive the database as an argument, so tests run them against in-memory SQLite with the same migrations.
+- Tests replace the database client with in-memory SQLite and run the same migrations.
 
 ## Stack
 

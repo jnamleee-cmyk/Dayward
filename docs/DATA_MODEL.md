@@ -10,14 +10,6 @@ Tables for each phase. Each is finalized in that phase's plan and added through 
 - Each measurement is stored in one fixed unit, named in the column (`dose_grams`, `brew_seconds`). Conversion happens only for display.
 - `?` marks an optional field.
 
-## Phase 0: Foundation
-
-| Table | Fields |
-| --- | --- |
-| `test_records` | title, amount_cents, date, note? |
-
-Temporary, used only by the diagnostics screen. The second migration adds `note` and the third rebuilds the table, to prove that upgrades keep data.
-
 ## Phase 1: Money
 
 ```mermaid
@@ -25,7 +17,7 @@ erDiagram
     CARDS |o--o{ SPENDING_ENTRIES : "paid with"
     CARDS |o--o{ BILLS : "charged to"
     SPENDING_ENTRIES ||--o{ SPENDING_EXCLUSIONS : ticks
-    BILLS ||--o{ SPENDING_EXCLUSIONS : "excluded as"
+    BILLS |o--o{ SPENDING_EXCLUSIONS : "excluded as"
     BILL_CATEGORIES |o--o{ BILLS : groups
     BILLS ||--|{ BILL_PRICES : "priced by"
     BILLS ||--o{ BILL_PAUSES : "paused during"
@@ -33,18 +25,27 @@ erDiagram
 
 | Table | Fields |
 | --- | --- |
-| `pay_periods` | start_date (unique), paycheck_cents, bill_share_cents, savings_goal_cents |
+| `pay_periods` | start_date (unique), scheduled_date, paycheck_cents, bill_share_cents, savings_goal_cents |
 | `cards` | name, archived |
-| `spending_entries` | date, amount_cents, card_id? (empty means Debit/Cash), note? |
-| `spending_exclusions` | entry_id, bill_id, amount_cents |
+| `spending_entries` | date, amount_cents, card_id? (empty means Debit/Cash), note?, payment_id? |
+| `card_payments` | card_id, date |
+| `spending_exclusions` | entry_id, bill_id? (unique together), amount_cents |
 | `money_in` | date, amount_cents, type (`new` / `paid_back` / `from_savings`), note? |
 | `bill_categories` | name |
-| `bills` | name, category_id?, card_id?, description?, frequency (`week` / `month` / `year`), interval, anchor_date, remind_days_before, ended_on? |
+| `bills` | name, category_id?, card_id?, description?, frequency (`week` / `month` / `year`), interval, anchor_date, remind_days_before, amount_varies, ended_on? |
 | `bill_prices` | bill_id, amount_cents, effective_from |
 | `bill_pauses` | bill_id, start_date, end_date? |
-| `app_settings` | key, value (pay schedule, default paycheck and goal, reminder time, last export) |
+| `bill_charges` | bill_id? (unique with date), date, amount_cents, card_id?, payment_id? |
+| `savings_moves` | date, amount_cents, note? |
+| `app_settings` | key (primary key), value (JSON), updated_at. `pay` holds the pay schedule, how many days early pay arrives, and the default paycheck and goal. `checking` holds the last balance entered |
 
 An entry counts as its amount minus its exclusions. Pay periods relate to entries by date.
+
+`scheduled_date` is the payday a period was created for. The next period is counted from it, so moving `start_date` for an early payday does not start another one. Deleting a bill clears `bill_id` but keeps the excluded amount, so past spending does not change.
+
+`payment_id` links what a card payment covered. The payment's amount is their total.
+
+`bill_charges` records each bill when it comes due. Editing or deleting the bill later does not change the balance.
 
 ## Phase 2: Gym
 

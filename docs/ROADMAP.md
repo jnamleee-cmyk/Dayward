@@ -165,7 +165,7 @@ Know how much is left to spend from each paycheck, how much was actually saved, 
 |---|---|
 | Bill share | Monthly recurring total × 12 ÷ paychecks per year |
 | Spending budget | Paycheck − bill share − savings goal |
-| Left to spend | Spending budget + money added − spending |
+| Left in budget | Spending budget + money added − spending |
 | Actual savings | Paycheck − bill share + new money + paid back − spending |
 
 A running total adds up actual savings across paychecks. A period can be negative, which means savings were used. The current period's figure is a projection until it ends.
@@ -173,7 +173,7 @@ A running total adds up actual savings across paychecks. A period can be negativ
 ### Spending
 - One entry per card total, or per cash or debit purchase. No line-by-line card transactions.
 - Fields: amount, source (a card or Debit/Cash), date (defaults to today), optional note. Only the amount is required, plus a source that defaults to the last one used.
-- Card balances are always assumed to be paid. Entries add up.
+- Entries add up. Each counts when it is entered, not when the card is paid.
 - The form shows the last entry for the chosen card, to help avoid entering the same amount twice.
 - If a card amount includes recurring bills, tick them so they are not subtracted twice.
 - Entries can be edited and deleted.
@@ -181,9 +181,17 @@ A running total adds up actual savings across paychecks. A period can be negativ
 
 ### Money added
 Three types:
-- **New money** (gift, refund, side income): raises left to spend and actual savings.
+- **New money** (gift, refund, side income): raises the budget and actual savings.
 - **Paid back** (for example, Venmo from friends): works like new money. Record it when it arrives.
-- **From savings** (moved to checking): raises left to spend. It is not counted as new savings.
+- **From savings** (moved to checking): raises the budget. It is not counted as new savings.
+
+### Checking balance
+- Enter the real balance at any time. The app estimates it from there: paychecks and money added raise it; cash and debit spending, card payments, savings moved out, and bills paid straight from checking lower it.
+- Card entries are owed until a payment is recorded. A bill charged to a card is owed from its due date, unless it is ticked in a card total.
+- Money is set aside for bills evenly across the paychecks before each due date. Bills due before the next payday are set aside in full.
+- Each paycheck's goal is planned savings until it is recorded as moved. What is not moved carries over.
+- Left to spend = balance − savings not moved − cards not paid − money set aside for bills. Without a balance, it is the amount left in the paycheck's budget.
+- It does not affect actual savings.
 
 ### Recurring bills
 - Name, amount, category, description, next due date, and the card it is charged to (optional).

@@ -2,7 +2,7 @@
 
 A private iPhone app for the daily tracking that currently lives in Notes.
 
-> **Status: Phase 0, foundation.** The app shell, database, and reminders are in place. Modules are placeholders until their phase.
+> **Status: Phase 1, Money.** Paychecks, spending, and recurring bills with reminders are in place. Backup and restore come next. Other modules are placeholders until their phase.
 
 | Module | Features |
 | --- | --- |

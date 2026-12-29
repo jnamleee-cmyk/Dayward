@@ -13,25 +13,14 @@ module.exports = defineConfig([
   },
   {
     // UI reaches the database only through repositories.
-    files: [
-      'app/**',
-      'src/shared/**',
-      'src/features/**/components/**',
-      'src/features/**/screens/**',
-    ],
+    files: ['app/**/*.tsx', 'src/**/*.tsx'],
     rules: {
-      'no-restricted-imports': [
+      '@typescript-eslint/no-restricted-imports': [
         'error',
         {
           patterns: [
             {
-              group: [
-                'expo-sqlite',
-                'drizzle-orm',
-                'drizzle-orm/*',
-                '@/database/client',
-                '@/database/schema*',
-              ],
+              group: ['expo-sqlite', 'drizzle-orm', 'drizzle-orm/*', '@/database/client'],
               message: 'Use a feature repository or hook instead of accessing the database here.',
             },
           ],

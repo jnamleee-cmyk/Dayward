@@ -1,9 +1,11 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
+import { useMoneySync } from '@/features/money/useMoneySync';
 import { useTheme } from '@/shared/hooks/useTheme';
 
 export default function TabsLayout() {
   const { colors } = useTheme();
+  useMoneySync();
   return (
     <NativeTabs tintColor={colors.accent}>
       <NativeTabs.Trigger name="(today)">

@@ -1,0 +1,1 @@
+ALTER TABLE `bills` ADD `amount_varies` integer DEFAULT false NOT NULL;

@@ -22,6 +22,48 @@
       "when": 1797965659772,
       "tag": "0002_default_test_record_amount",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797966759373,
+      "tag": "0003_create_bills",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798135455506,
+      "tag": "0004_create_pay_periods",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798139021672,
+      "tag": "0005_add_bill_amount_varies",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798139688872,
+      "tag": "0006_create_checking",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798140814344,
+      "tag": "0007_create_card_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798223457424,
+      "tag": "0008_drop_test_records",
+      "breakpoints": true
     }
   ]
 }
